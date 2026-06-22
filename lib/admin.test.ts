@@ -1,21 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, it, expect } from "vitest";
 import { isAdminEmail } from "./admin";
 
 describe("isAdminEmail", () => {
-  it("acepta el email admin exacto", () => {
-    expect(isAdminEmail("matias@x.com", "matias@x.com")).toBe(true);
+  const list = "sartorinmatias@gmail.com, Sartoridbz@gmail.com";
+
+  it("acepta cualquiera de la lista (case/trim insensible)", () => {
+    expect(isAdminEmail("sartorinmatias@gmail.com", list)).toBe(true);
+    expect(isAdminEmail("SARTORIDBZ@gmail.com", list)).toBe(true);
+    expect(isAdminEmail("  sartoridbz@gmail.com ", list)).toBe(true);
   });
 
-  it("es case-insensitive y tolera espacios", () => {
-    expect(isAdminEmail("  Matias@X.com ", "matias@x.com")).toBe(true);
-  });
-
-  it("rechaza otro email", () => {
-    expect(isAdminEmail("otro@x.com", "matias@x.com")).toBe(false);
-  });
-
-  it("rechaza si falta el email del usuario o el admin", () => {
-    expect(isAdminEmail(undefined, "matias@x.com")).toBe(false);
-    expect(isAdminEmail("matias@x.com", undefined)).toBe(false);
+  it("rechaza fuera de la lista o vacíos", () => {
+    expect(isAdminEmail("otro@gmail.com", list)).toBe(false);
+    expect(isAdminEmail(undefined, list)).toBe(false);
+    expect(isAdminEmail("sartorinmatias@gmail.com", undefined)).toBe(false);
+    expect(isAdminEmail("sartorinmatias@gmail.com", "")).toBe(false);
   });
 });

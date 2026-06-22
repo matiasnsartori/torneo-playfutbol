@@ -1,8 +1,12 @@
-/** True solo si el email del usuario coincide con el admin configurado. */
+/** True si el email del usuario está en la lista de admins (coma-separada). */
 export function isAdminEmail(
   userEmail: string | undefined | null,
-  adminEmail: string | undefined | null,
+  adminEmails: string | undefined | null,
 ): boolean {
-  if (!userEmail || !adminEmail) return false;
-  return userEmail.trim().toLowerCase() === adminEmail.trim().toLowerCase();
+  if (!userEmail || !adminEmails) return false;
+  const allowed = adminEmails
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean);
+  return allowed.includes(userEmail.trim().toLowerCase());
 }
