@@ -64,7 +64,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <header className="flex items-center gap-3 border-b-2 border-[#1d5fb0] bg-black px-4 py-2.5">
-            <Image src="/logo-white.png" alt="Play Futbol CUP" width={40} height={40} className="h-10 w-auto" />
+            <Image src="/logo-white.png" alt="" width={40} height={40} className="h-10 w-auto" />
             <div className="flex flex-col leading-tight">
               <span className="font-bold uppercase tracking-wide text-white">Play Futbol CUP</span>
               <span className="text-xs text-white/60">Torneo Interno</span>

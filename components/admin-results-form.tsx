@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 
 type SaveState = { ok: boolean };
 type Action = (prev: SaveState, formData: FormData) => Promise<SaveState>;
@@ -17,6 +17,16 @@ function ResultRow({
   action: Action;
 }) {
   const [state, formAction, pending] = useActionState(action, { ok: false });
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  useEffect(() => {
+    if (state.ok) {
+      setShowSuccess(true);
+      const timer = setTimeout(() => setShowSuccess(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [state]);
+
   return (
     <form
       action={formAction}
@@ -46,7 +56,7 @@ function ResultRow({
       >
         {pending ? "Guardando…" : "Guardar"}
       </button>
-      {state.ok && (
+      {showSuccess && (
         <span role="status" className="text-sm text-green-600">
           ✓ Guardado
         </span>

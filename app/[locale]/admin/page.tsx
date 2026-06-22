@@ -24,7 +24,11 @@ export async function saveResult(
   formData: FormData,
 ): Promise<{ ok: boolean }> {
   "use server";
-  await requireAdmin();
+  try {
+    await requireAdmin();
+  } catch {
+    return { ok: false };
+  }
   const matchId = Number(formData.get("matchId"));
   const home = Number(formData.get("home"));
   const away = Number(formData.get("away"));
