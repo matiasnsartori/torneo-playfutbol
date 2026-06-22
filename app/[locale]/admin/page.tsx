@@ -1,36 +1,54 @@
 import { notFound } from "next/navigation";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { isAdminEmail } from "@/lib/admin";
+import { getResultsMap, upsertResult } from "@/lib/results";
+import { ZONA_MATCHES } from "@/data/zonas";
+import { KNOCKOUT } from "@/lib/knockout";
+import { AdminResultsForm } from "@/components/admin-results-form";
 
-// Auth-gated: debe evaluarse en cada request con las cookies reales, nunca prerenderizar.
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ locale: string }> };
 
+async function requireAdmin() {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!isAdminEmail(data.user?.email, process.env.ADMIN_EMAILS)) notFound();
+}
+
+export async function saveResult(formData: FormData) {
+  "use server";
+  await requireAdmin();
+  const matchId = Number(formData.get("matchId"));
+  const home = Number(formData.get("home"));
+  const away = Number(formData.get("away"));
+  if (!Number.isInteger(matchId) || home < 0 || away < 0) return;
+  await upsertResult(matchId, home, away);
+  revalidatePath("/[locale]/admin", "page");
+  revalidatePath("/[locale]", "page");
+}
+
 export default async function AdminPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireAdmin();
 
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  if (!isAdminEmail(data.user?.email, process.env.ADMIN_EMAIL)) {
-    notFound();
-  }
-
-  const t = await getTranslations("admin");
+  const results = await getResultsMap();
+  const matches = [
+    ...ZONA_MATCHES.map((m) => ({ id: m.id, label: `${m.home} vs ${m.away}`, group: `Zona ${m.zona}` })),
+    ...KNOCKOUT.map((k) => ({ id: k.matchId, label: k.label, group: "Eliminatorias" })),
+  ];
 
   return (
     <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col gap-6 px-4 py-10">
-      <h1 className="font-display text-3xl uppercase tracking-tight">{t("title")}</h1>
-      <a
-        href="https://vercel.com/dashboard/analytics"
-        target="_blank"
-        rel="noreferrer"
-        className="rounded-2xl border border-border bg-card p-4 text-card-foreground underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        {t("analyticsLink")} ↗
-      </a>
+      <h1 className="font-display text-3xl uppercase tracking-tight">Cargar resultados</h1>
+      <AdminResultsForm
+        matches={matches}
+        results={Object.fromEntries(results)}
+        action={saveResult}
+      />
     </main>
   );
 }
