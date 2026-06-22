@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Anton, Archivo, Cairo } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -22,7 +23,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f5f6ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#091711" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
     appleWebApp: {
       capable: true,
       statusBarStyle: "default",
-      title: "Mundial Hoy",
+      title: "Play Futbol CUP",
     },
   };
 }
@@ -61,6 +62,10 @@ export default async function LocaleLayout({ children, params }: Props) {
         className={`${anton.variable} ${archivo.variable} ${cairo.variable} font-body bg-background text-foreground antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <header className="flex items-center gap-3 px-4 py-2 bg-black border-b border-white/10">
+            <Image src="/logo-play.jpeg" alt="Play Futbol CUP" width={40} height={40} className="rounded" />
+            <span className="font-bold text-white text-lg tracking-wide">Play Futbol CUP</span>
+          </header>
           <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
         </ThemeProvider>
         <Analytics />
