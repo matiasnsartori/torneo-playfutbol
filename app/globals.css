@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Tokens semánticos: "día de partido" (light) ---- */
+:root {
+  --background: hsl(75 30% 96%);
+  --foreground: hsl(160 45% 8%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(160 45% 8%);
+  --primary: hsl(152 80% 22%);
+  --primary-foreground: hsl(75 40% 97%);
+  --accent: hsl(44 95% 46%);
+  --accent-foreground: hsl(160 45% 8%);
+  --muted: hsl(75 14% 89%);
+  --muted-foreground: hsl(160 14% 32%);
+  --border: hsl(150 14% 80%);
+  --ring: hsl(152 80% 22%);
+  --pitch-line: hsl(150 20% 88%);
+
+  --font-display-active: var(--font-anton);
+  --font-body-active: var(--font-archivo);
+}
+
+/* ---- "Estadio de noche" (dark) ---- */
+.dark {
+  --background: hsl(160 32% 5%);
+  --foreground: hsl(75 35% 93%);
+  --card: hsl(160 26% 8%);
+  --card-foreground: hsl(75 35% 93%);
+  --primary: hsl(140 95% 52%);
+  --primary-foreground: hsl(160 45% 6%);
+  --accent: hsl(48 95% 56%);
+  --accent-foreground: hsl(160 45% 6%);
+  --muted: hsl(160 18% 13%);
+  --muted-foreground: hsl(140 10% 68%);
+  --border: hsl(158 18% 17%);
+  --ring: hsl(140 95% 52%);
+  --pitch-line: hsl(160 22% 10%);
+}
+
+/* El árabe usa Cairo en lugar de Anton/Archivo (sin glifos árabes) */
+[dir="rtl"] {
+  --font-display-active: var(--font-cairo);
+  --font-body-active: var(--font-cairo);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-display: var(--font-display-active);
+  --font-body: var(--font-body-active);
+}
+
+body {
+  /* Círculo central + líneas de cancha, dibujados con gradientes */
+  background-color: var(--background);
+  background-image:
+    radial-gradient(
+      circle at 50% -10%,
+      color-mix(in srgb, var(--primary) 14%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle 16rem at 50% 100%,
+      transparent calc(16rem - 2px),
+      var(--pitch-line) calc(16rem - 1px),
+      var(--pitch-line) 16rem,
+      transparent calc(16rem + 1px)
+    );
+  background-repeat: no-repeat;
+  min-height: 100dvh;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

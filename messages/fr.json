@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "title": "Mondial Aujourd'hui — Coupe du Monde 2026",
+    "description": "Découvrez quels matchs de la Coupe du Monde 2026 se jouent aujourd'hui, à votre heure et dans votre langue."
+  },
+  "home": {
+    "kicker": "Coupe du Monde FIFA 2026",
+    "title": "Qui joue aujourd'hui ?",
+    "subtitle": "États-Unis · Mexique · Canada",
+    "button": "Quels matchs aujourd'hui ?",
+    "hideButton": "Masquer les matchs",
+    "matchCount": "{count, plural, =0 {Aucun match aujourd'hui} one {# match aujourd'hui} other {# matchs aujourd'hui}}",
+    "timezoneNote": "Horaires dans votre fuseau · {timezone}",
+    "noMatchesToday": "Le ballon se repose aujourd'hui. Aucun match au programme.",
+    "nextMatchLabel": "Prochain match",
+    "knockoutToday": "Aujourd'hui : {stage}. Les affiches seront confirmées à la fin de la phase de groupes.",
+    "beforeTournament": "La Coupe du Monde n'a pas encore commencé. Le premier match a lieu le {date}.",
+    "afterTournament": "La Coupe du Monde 2026 est terminée. Rendez-vous en 2030 !"
+  },
+  "match": {
+    "group": "Groupe {group}",
+    "versus": "vs"
+  },
+  "stages": {
+    "r32": "Seizièmes de finale",
+    "r16": "Huitièmes de finale",
+    "qf": "Quarts de finale",
+    "sf": "Demi-finales",
+    "thirdPlace": "Match pour la troisième place",
+    "final": "La Finale"
+  },
+  "controls": {
+    "languageLabel": "Langue",
+    "themeToggle": "Basculer entre mode clair et sombre"
+  },
+  "cities": {
+    "mexicoCity": "Mexico",
+    "guadalajara": "Guadalajara",
+    "monterrey": "Monterrey",
+    "toronto": "Toronto",
+    "vancouver": "Vancouver",
+    "losAngeles": "Los Angeles",
+    "sanFrancisco": "San Francisco",
+    "newYork": "New York / New Jersey",
+    "boston": "Boston",
+    "houston": "Houston",
+    "dallas": "Dallas",
+    "philadelphia": "Philadelphie",
+    "atlanta": "Atlanta",
+    "seattle": "Seattle",
+    "miami": "Miami",
+    "kansasCity": "Kansas City"
+  },
+  "teams": {
+    "MEX": "Mexique", "RSA": "Afrique du Sud", "KOR": "Corée du Sud", "CZE": "Tchéquie",
+    "CAN": "Canada", "BIH": "Bosnie-Herzégovine", "QAT": "Qatar", "SUI": "Suisse",
+    "BRA": "Brésil", "MAR": "Maroc", "HAI": "Haïti", "SCO": "Écosse",
+    "USA": "États-Unis", "PAR": "Paraguay", "AUS": "Australie", "TUR": "Turquie",
+    "GER": "Allemagne", "CUW": "Curaçao", "CIV": "Côte d'Ivoire", "ECU": "Équateur",
+    "NED": "Pays-Bas", "JPN": "Japon", "SWE": "Suède", "TUN": "Tunisie",
+    "BEL": "Belgique", "EGY": "Égypte", "IRN": "Iran", "NZL": "Nouvelle-Zélande",
+    "ESP": "Espagne", "CPV": "Cap-Vert", "KSA": "Arabie saoudite", "URU": "Uruguay",
+    "FRA": "France", "SEN": "Sénégal", "IRQ": "Irak", "NOR": "Norvège",
+    "ARG": "Argentine", "ALG": "Algérie", "AUT": "Autriche", "JOR": "Jordanie",
+    "POR": "Portugal", "COD": "RD Congo", "UZB": "Ouzbékistan", "COL": "Colombie",
+    "ENG": "Angleterre", "CRO": "Croatie", "GHA": "Ghana", "PAN": "Panama"
+  },
+  "auth": {
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter"
+  },
+  "favorite": {
+    "pickLabel": "Choisissez votre équipe",
+    "none": "Aucune équipe favorite",
+    "playsToday": "{team} joue aujourd'hui !",
+    "nextMatch": "{team} ne joue pas aujourd'hui. Prochain : {match}",
+    "noMoreMatches": "{team} n'a plus de matchs en phase de groupes.",
+    "playsTodayBadge": "Joue aujourd'hui !",
+    "nextBadge": "Prochain"
+  },
+  "result": {
+    "saved": "Résultat enregistré",
+    "save": "Enregistrer",
+    "loaded": "Enregistré",
+    "official": "Résultat final"
+  },
+  "fixture": {
+    "link": "Calendrier",
+    "title": "Mon calendrier",
+    "subtitle": "Enregistrez les résultats des matchs déjà joués.",
+    "upcoming": "À venir",
+    "played": "Joués",
+    "loading": "Chargement de votre calendrier…",
+    "emptyUpcoming": "Plus de matchs à venir.",
+    "emptyPlayed": "Aucun match n'a encore été joué.",
+    "knockoutHint": "Affiches à confirmer",
+    "tabPast": "Passés",
+    "tabToday": "Aujourd'hui",
+    "tabFuture": "À venir",
+    "emptyToday": "Aucun match aujourd'hui.",
+    "back": "Retour"
+  },
+  "admin": {
+    "title": "Tableau de bord admin",
+    "analyticsLink": "Voir les métriques de trafic sur Vercel",
+    "forbidden": "Vous n'avez pas accès à cette page."
+  },
+  "install": {
+    "prompt": "Mundial Hoy à portée de main",
+    "button": "Installer l'app",
+    "iosHint": "Dans Safari, appuyez sur Partager puis « Sur l'écran d'accueil ».",
+    "dismiss": "Ignorer"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "title": "WM Heute — Fußball-Weltmeisterschaft 2026",
+    "description": "Erfahre, welche Spiele der WM 2026 heute stattfinden — in deiner Zeitzone und deiner Sprache."
+  },
+  "home": {
+    "kicker": "FIFA Fußball-WM 2026",
+    "title": "Was läuft heute?",
+    "subtitle": "USA · Mexiko · Kanada",
+    "button": "Welche Spiele laufen heute?",
+    "hideButton": "Spiele ausblenden",
+    "matchCount": "{count, plural, =0 {Heute keine Spiele} one {# Spiel heute} other {# Spiele heute}}",
+    "timezoneNote": "Zeiten in deiner Zeitzone · {timezone}",
+    "noMatchesToday": "Heute ruht der Ball. Keine Spiele angesetzt.",
+    "nextMatchLabel": "Nächstes Spiel",
+    "knockoutToday": "Heute: {stage}. Die Paarungen stehen nach der Gruppenphase fest.",
+    "beforeTournament": "Die WM hat noch nicht begonnen. Das erste Spiel findet am {date} statt.",
+    "afterTournament": "Die WM 2026 ist vorbei. Wir sehen uns 2030!"
+  },
+  "match": {
+    "group": "Gruppe {group}",
+    "versus": "vs"
+  },
+  "stages": {
+    "r32": "Sechzehntelfinale",
+    "r16": "Achtelfinale",
+    "qf": "Viertelfinale",
+    "sf": "Halbfinale",
+    "thirdPlace": "Spiel um Platz drei",
+    "final": "Das Finale"
+  },
+  "controls": {
+    "languageLabel": "Sprache",
+    "themeToggle": "Zwischen hellem und dunklem Modus wechseln"
+  },
+  "cities": {
+    "mexicoCity": "Mexiko-Stadt",
+    "guadalajara": "Guadalajara",
+    "monterrey": "Monterrey",
+    "toronto": "Toronto",
+    "vancouver": "Vancouver",
+    "losAngeles": "Los Angeles",
+    "sanFrancisco": "San Francisco",
+    "newYork": "New York / New Jersey",
+    "boston": "Boston",
+    "houston": "Houston",
+    "dallas": "Dallas",
+    "philadelphia": "Philadelphia",
+    "atlanta": "Atlanta",
+    "seattle": "Seattle",
+    "miami": "Miami",
+    "kansasCity": "Kansas City"
+  },
+  "teams": {
+    "MEX": "Mexiko", "RSA": "Südafrika", "KOR": "Südkorea", "CZE": "Tschechien",
+    "CAN": "Kanada", "BIH": "Bosnien und Herzegowina", "QAT": "Katar", "SUI": "Schweiz",
+    "BRA": "Brasilien", "MAR": "Marokko", "HAI": "Haiti", "SCO": "Schottland",
+    "USA": "USA", "PAR": "Paraguay", "AUS": "Australien", "TUR": "Türkei",
+    "GER": "Deutschland", "CUW": "Curaçao", "CIV": "Elfenbeinküste", "ECU": "Ecuador",
+    "NED": "Niederlande", "JPN": "Japan", "SWE": "Schweden", "TUN": "Tunesien",
+    "BEL": "Belgien", "EGY": "Ägypten", "IRN": "Iran", "NZL": "Neuseeland",
+    "ESP": "Spanien", "CPV": "Kap Verde", "KSA": "Saudi-Arabien", "URU": "Uruguay",
+    "FRA": "Frankreich", "SEN": "Senegal", "IRQ": "Irak", "NOR": "Norwegen",
+    "ARG": "Argentinien", "ALG": "Algerien", "AUT": "Österreich", "JOR": "Jordanien",
+    "POR": "Portugal", "COD": "DR Kongo", "UZB": "Usbekistan", "COL": "Kolumbien",
+    "ENG": "England", "CRO": "Kroatien", "GHA": "Ghana", "PAN": "Panama"
+  },
+  "auth": {
+    "signIn": "Anmelden",
+    "signOut": "Abmelden"
+  },
+  "favorite": {
+    "pickLabel": "Wähle dein Team",
+    "none": "Kein Lieblingsteam",
+    "playsToday": "{team} spielt heute!",
+    "nextMatch": "{team} spielt heute nicht. Nächstes: {match}",
+    "noMoreMatches": "{team} hat keine weiteren Gruppenspiele.",
+    "playsTodayBadge": "Spielt heute!",
+    "nextBadge": "Nächstes"
+  },
+  "result": {
+    "saved": "Ergebnis gespeichert",
+    "save": "Speichern",
+    "loaded": "Gespeichert",
+    "official": "Endergebnis"
+  },
+  "fixture": {
+    "link": "Spielplan",
+    "title": "Mein Spielplan",
+    "subtitle": "Trage die Ergebnisse der bereits gespielten Spiele ein.",
+    "upcoming": "Anstehend",
+    "played": "Gespielt",
+    "loading": "Dein Spielplan wird geladen…",
+    "emptyUpcoming": "Keine anstehenden Spiele mehr.",
+    "emptyPlayed": "Es wurde noch kein Spiel gespielt.",
+    "knockoutHint": "Paarungen offen",
+    "tabPast": "Vergangen",
+    "tabToday": "Heute",
+    "tabFuture": "Kommend",
+    "emptyToday": "Heute keine Spiele.",
+    "back": "Zurück"
+  },
+  "admin": {
+    "title": "Admin-Dashboard",
+    "analyticsLink": "Traffic-Metriken auf Vercel ansehen",
+    "forbidden": "Du hast keinen Zugang zu dieser Seite."
+  },
+  "install": {
+    "prompt": "Mundial Hoy mit einem Tipp",
+    "button": "App installieren",
+    "iosHint": "In Safari auf 'Teilen' tippen und 'Zum Home-Bildschirm' wählen.",
+    "dismiss": "Schließen"
+  }
+}

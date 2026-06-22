@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "title": "Mundial Hoy — Copa Mundial 2026",
+    "description": "Descubrí qué partidos de la Copa Mundial 2026 se juegan hoy, en tu horario y tu idioma."
+  },
+  "home": {
+    "kicker": "Copa Mundial FIFA 2026",
+    "title": "¿Qué se juega hoy?",
+    "subtitle": "Estados Unidos · México · Canadá",
+    "button": "¿Qué partidos hay hoy?",
+    "hideButton": "Ocultar partidos",
+    "matchCount": "{count, plural, =0 {Sin partidos hoy} one {# partido hoy} other {# partidos hoy}}",
+    "timezoneNote": "Horarios en tu zona horaria · {timezone}",
+    "noMatchesToday": "Hoy la pelota descansa. No hay partidos programados.",
+    "nextMatchLabel": "Próximo partido",
+    "knockoutToday": "Hoy se juega: {stage}. Los cruces se confirman al cerrar la fase de grupos.",
+    "beforeTournament": "El Mundial todavía no arrancó. El primer partido es el {date}.",
+    "afterTournament": "El Mundial 2026 ya terminó. ¡Nos vemos en 2030!"
+  },
+  "match": {
+    "group": "Grupo {group}",
+    "versus": "vs"
+  },
+  "stages": {
+    "r32": "Dieciseisavos de final",
+    "r16": "Octavos de final",
+    "qf": "Cuartos de final",
+    "sf": "Semifinales",
+    "thirdPlace": "Partido por el tercer puesto",
+    "final": "La Final"
+  },
+  "controls": {
+    "languageLabel": "Idioma",
+    "themeToggle": "Cambiar entre modo claro y oscuro"
+  },
+  "cities": {
+    "mexicoCity": "Ciudad de México",
+    "guadalajara": "Guadalajara",
+    "monterrey": "Monterrey",
+    "toronto": "Toronto",
+    "vancouver": "Vancouver",
+    "losAngeles": "Los Ángeles",
+    "sanFrancisco": "San Francisco",
+    "newYork": "Nueva York / Nueva Jersey",
+    "boston": "Boston",
+    "houston": "Houston",
+    "dallas": "Dallas",
+    "philadelphia": "Filadelfia",
+    "atlanta": "Atlanta",
+    "seattle": "Seattle",
+    "miami": "Miami",
+    "kansasCity": "Kansas City"
+  },
+  "teams": {
+    "MEX": "México", "RSA": "Sudáfrica", "KOR": "Corea del Sur", "CZE": "Chequia",
+    "CAN": "Canadá", "BIH": "Bosnia y Herzegovina", "QAT": "Catar", "SUI": "Suiza",
+    "BRA": "Brasil", "MAR": "Marruecos", "HAI": "Haití", "SCO": "Escocia",
+    "USA": "Estados Unidos", "PAR": "Paraguay", "AUS": "Australia", "TUR": "Turquía",
+    "GER": "Alemania", "CUW": "Curazao", "CIV": "Costa de Marfil", "ECU": "Ecuador",
+    "NED": "Países Bajos", "JPN": "Japón", "SWE": "Suecia", "TUN": "Túnez",
+    "BEL": "Bélgica", "EGY": "Egipto", "IRN": "Irán", "NZL": "Nueva Zelanda",
+    "ESP": "España", "CPV": "Cabo Verde", "KSA": "Arabia Saudita", "URU": "Uruguay",
+    "FRA": "Francia", "SEN": "Senegal", "IRQ": "Irak", "NOR": "Noruega",
+    "ARG": "Argentina", "ALG": "Argelia", "AUT": "Austria", "JOR": "Jordania",
+    "POR": "Portugal", "COD": "RD del Congo", "UZB": "Uzbekistán", "COL": "Colombia",
+    "ENG": "Inglaterra", "CRO": "Croacia", "GHA": "Ghana", "PAN": "Panamá"
+  },
+  "auth": {
+    "signIn": "Iniciar sesión",
+    "signOut": "Cerrar sesión"
+  },
+  "favorite": {
+    "pickLabel": "Elegí tu equipo",
+    "none": "Sin equipo favorito",
+    "playsToday": "¡{team} juega hoy!",
+    "nextMatch": "{team} no juega hoy. Próximo: {match}",
+    "noMoreMatches": "{team} no tiene más partidos de fase de grupos.",
+    "playsTodayBadge": "¡Juega hoy!",
+    "nextBadge": "Próximo"
+  },
+  "result": {
+    "saved": "Resultado guardado",
+    "save": "Guardar",
+    "loaded": "Cargado",
+    "official": "Resultado real"
+  },
+  "fixture": {
+    "link": "Fixture",
+    "title": "Mi fixture",
+    "subtitle": "Cargá los resultados de los partidos que ya se jugaron.",
+    "upcoming": "Próximos",
+    "played": "Jugados",
+    "loading": "Cargando tu fixture…",
+    "emptyUpcoming": "No quedan partidos por venir.",
+    "emptyPlayed": "Todavía no se jugó ningún partido.",
+    "knockoutHint": "Cruces a confirmar",
+    "tabPast": "Pasados",
+    "tabToday": "Hoy",
+    "tabFuture": "Futuros",
+    "emptyToday": "Hoy no juega nadie.",
+    "back": "Volver"
+  },
+  "admin": {
+    "title": "Panel de administración",
+    "analyticsLink": "Ver métricas de tráfico en Vercel",
+    "forbidden": "No tenés acceso a esta página."
+  },
+  "install": {
+    "prompt": "Tené Mundial Hoy a un toque",
+    "button": "Instalar app",
+    "iosHint": "En Safari, tocá Compartir y elegí 'Agregar a inicio'.",
+    "dismiss": "Descartar"
+  }
+}
