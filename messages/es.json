@@ -106,9 +106,9 @@
     "forbidden": "No tenés acceso a esta página."
   },
   "install": {
-    "prompt": "Tené Mundial Hoy a un toque",
-    "button": "Instalar app",
-    "iosHint": "En Safari, tocá Compartir y elegí 'Agregar a inicio'.",
-    "dismiss": "Descartar"
+    "prompt": "Instalá Play Futbol CUP en tu celular",
+    "button": "Instalar",
+    "iosHint": "Tocá Compartir y luego \"Agregar a inicio\"",
+    "dismiss": "Cerrar"
   }
 }

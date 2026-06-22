@@ -19,16 +19,33 @@ async function requireAdmin() {
   if (!isAdminEmail(data.user?.email, process.env.ADMIN_EMAILS)) notFound();
 }
 
-export async function saveResult(formData: FormData) {
+export async function saveResult(
+  _prevState: { ok: boolean },
+  formData: FormData,
+): Promise<{ ok: boolean }> {
   "use server";
-  await requireAdmin();
+  try {
+    await requireAdmin();
+  } catch {
+    return { ok: false };
+  }
   const matchId = Number(formData.get("matchId"));
   const home = Number(formData.get("home"));
   const away = Number(formData.get("away"));
-  if (!Number.isInteger(matchId) || home < 0 || away < 0) return;
-  await upsertResult(matchId, home, away);
+  if (
+    !Number.isInteger(matchId) ||
+    !Number.isInteger(home) ||
+    !Number.isInteger(away) ||
+    home < 0 ||
+    away < 0
+  ) {
+    return { ok: false };
+  }
+  const { error } = await upsertResult(matchId, home, away);
+  if (error) return { ok: false };
   revalidatePath("/[locale]/admin", "page");
   revalidatePath("/[locale]", "page");
+  return { ok: true };
 }
 
 export default async function AdminPage({ params }: Props) {

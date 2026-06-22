@@ -1,4 +1,4 @@
-import { TEAM_FLAGS } from "@/data/teams";
+import { Flag } from "@/components/flag";
 import { DIA_LABEL, SEDE_LABEL } from "@/data/zonas";
 import type { Zona, ZonaMatch } from "@/data/types";
 
@@ -16,9 +16,9 @@ export function ZonaFixture({ zonas, results }: { zonas: Item[]; results: Record
             const r = results[m.id];
             return (
               <div key={m.id} className="flex items-center justify-between rounded-xl border border-border bg-card p-3 text-sm">
-                <span>{TEAM_FLAGS[m.home]} {m.home}</span>
+                <span><Flag code={m.home} /> {m.home}</span>
                 <span className="font-mono tabular-nums">{r ? `${r.home_score} - ${r.away_score}` : "vs"}</span>
-                <span>{m.away} {TEAM_FLAGS[m.away]}</span>
+                <span>{m.away} <Flag code={m.away} /></span>
               </div>
             );
           })}

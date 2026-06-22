@@ -8,7 +8,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-const DISMISS_KEY = "mundial-hoy:install-dismissed";
+const DISMISS_KEY = "playfutbol:install-dismissed";
 
 export function InstallApp() {
   const t = useTranslations("install");
