@@ -4,14 +4,14 @@ import type { MetadataRoute } from "next";
 // Next lo sirve en /manifest.webmanifest y agrega el <link rel="manifest"> solo.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Mundial Hoy — Copa Mundial 2026",
-    short_name: "Mundial Hoy",
+    name: "Play Futbol CUP",
+    short_name: "Play Futbol",
     description:
-      "Descubrí qué partidos de la Copa Mundial 2026 se juegan hoy, en tu horario y tu idioma.",
+      "Seguí el torneo Play Futbol CUP: fixture, posiciones por zona y eliminatorias.",
     start_url: "/",
     display: "standalone",
-    background_color: "#091711",
-    theme_color: "#091711",
+    background_color: "#000000",
+    theme_color: "#000000",
     orientation: "portrait",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
