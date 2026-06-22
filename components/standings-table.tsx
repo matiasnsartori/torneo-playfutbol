@@ -13,17 +13,19 @@ export function StandingsTables({ zonas }: { zonas: Item[] }) {
           <table className="w-full text-sm">
             <thead className="text-muted-foreground">
               <tr className="text-right">
-                <th className="text-left font-normal">Equipo</th>
-                <th className="font-semibold">Pts</th><th className="font-normal">PJ</th>
-                <th className="font-normal">G</th><th className="font-normal">E</th>
-                <th className="font-normal">P</th><th className="font-normal">DG</th>
+                <th scope="col" className="text-left font-normal">#</th>
+                <th scope="col" className="text-left font-normal">Equipo</th>
+                <th scope="col" className="font-semibold">Pts</th><th scope="col" className="font-normal">PJ</th>
+                <th scope="col" className="font-normal">G</th><th scope="col" className="font-normal">E</th>
+                <th scope="col" className="font-normal">P</th><th scope="col" className="font-normal">DG</th>
               </tr>
             </thead>
             <tbody>
               {standings.map((row, i) => (
                 <tr key={row.team} className={`border-t border-border text-right ${i === 0 ? "font-semibold" : ""}`}>
-                  <td className="flex items-center gap-2 py-2 text-left">
-                    <span aria-hidden>{i + 1}</span> {TEAM_FLAGS[row.team]} {row.team}
+                  <td className="py-2 text-left">{i + 1}</td>
+                  <td className="py-2 text-left">
+                    <span className="flex items-center gap-2">{TEAM_FLAGS[row.team]} {row.team}</span>
                   </td>
                   <td>{row.pts}</td><td>{row.pj}</td><td>{row.pg}</td>
                   <td>{row.pe}</td><td>{row.pp}</td><td>{row.dg}</td>
