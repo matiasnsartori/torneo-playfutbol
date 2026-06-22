@@ -49,3 +49,14 @@ export function computeStandings(zona: ZonaId, results: Map<number, MatchScore>)
 export function zonaWinner(zona: ZonaId, results: Map<number, MatchScore>): TeamCode {
   return computeStandings(zona, results)[0].team;
 }
+
+/**
+ * Retorna el 1ro de la zona SOLO cuando todos los partidos de la zona
+ * tienen resultado cargado. Si el grupo no está completo, retorna null.
+ */
+export function decidedZonaWinner(zona: ZonaId, results: Map<number, MatchScore>): TeamCode | null {
+  const matches = matchesByZona(zona);
+  const allPlayed = matches.every((m) => results.has(m.id));
+  if (!allPlayed) return null;
+  return zonaWinner(zona, results);
+}

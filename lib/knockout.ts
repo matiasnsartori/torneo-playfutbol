@@ -1,5 +1,5 @@
 import type { KnockoutMatch, MatchScore, SlotRef, TeamCode } from "@/data/types";
-import { zonaWinner } from "./standings";
+import { decidedZonaWinner } from "./standings";
 
 export const THIRD_PLACE_ENABLED = false;
 
@@ -45,7 +45,10 @@ function loserOf(matchId: string, zonaResults: Map<number, MatchScore>, ko: Map<
 }
 
 function resolveSlot(ref: SlotRef, zonaResults: Map<number, MatchScore>, ko: Map<number, MatchScore>): ResolvedSide {
-  if (ref.kind === "zona") return { team: zonaWinner(ref.zona, zonaResults), pending: false };
+  if (ref.kind === "zona") {
+    const team = decidedZonaWinner(ref.zona, zonaResults);
+    return { team, pending: team === null };
+  }
   const team = ref.kind === "winner" ? winnerOf(ref.ref, zonaResults, ko) : loserOf(ref.ref, zonaResults, ko);
   return { team, pending: team === null };
 }

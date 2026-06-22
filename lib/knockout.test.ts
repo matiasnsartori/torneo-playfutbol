@@ -40,4 +40,33 @@ describe("resolveKnockout", () => {
     expect(sf1.away.pending).toBe(false);
     expect(sf1.away.team).not.toBeNull();
   });
+
+  it("con mapa de resultados VACÍO, todos los slots de zona quedan pending", () => {
+    const resolved = resolveKnockout(new Map(), new Map());
+    for (const r of resolved) {
+      if (r.match.home.kind === "zona") {
+        expect(r.home.pending).toBe(true);
+        expect(r.home.team).toBeNull();
+      }
+      if (r.match.away.kind === "zona") {
+        expect(r.away.pending).toBe(true);
+        expect(r.away.team).toBeNull();
+      }
+    }
+  });
+
+  it("con todas las zonas completas, los slots de zona se resuelven (no pending)", () => {
+    const zonaResults = zonaResultsAllHomeWins();
+    const resolved = resolveKnockout(zonaResults, new Map());
+    for (const r of resolved) {
+      if (r.match.home.kind === "zona") {
+        expect(r.home.pending).toBe(false);
+        expect(r.home.team).not.toBeNull();
+      }
+      if (r.match.away.kind === "zona") {
+        expect(r.away.pending).toBe(false);
+        expect(r.away.team).not.toBeNull();
+      }
+    }
+  });
 });

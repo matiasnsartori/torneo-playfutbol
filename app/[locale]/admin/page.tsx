@@ -7,6 +7,7 @@ import { getResultsMap, upsertResult } from "@/lib/results";
 import { ZONA_MATCHES } from "@/data/zonas";
 import { KNOCKOUT } from "@/lib/knockout";
 import { AdminResultsForm } from "@/components/admin-results-form";
+import { AuthButton } from "@/components/auth-button";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,24 @@ export async function saveResult(formData: FormData) {
 export default async function AdminPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  await requireAdmin();
+
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  const user = data.user;
+
+  // No session → show sign-in screen (never reveal admin existence to randoms)
+  if (!user) {
+    return (
+      <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col items-center justify-center gap-6 px-4 py-10">
+        <h1 className="font-display text-2xl uppercase tracking-tight">Administración</h1>
+        <p className="text-muted-foreground">Iniciá sesión para administrar el torneo.</p>
+        <AuthButton />
+      </main>
+    );
+  }
+
+  // Logged in but not admin → 404 (don't reveal the page exists)
+  if (!isAdminEmail(user.email, process.env.ADMIN_EMAILS)) notFound();
 
   const results = await getResultsMap();
   const matches = [
