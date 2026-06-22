@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { revalidatePath } from "next/cache";
@@ -78,6 +79,12 @@ export default async function AdminPage({ params }: Props) {
 
   return (
     <main className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col gap-6 px-4 py-10">
+      <Link
+        href={`/${locale}`}
+        className="flex w-fit items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <span aria-hidden="true">←</span> Inicio
+      </Link>
       <h1 className="font-display text-3xl uppercase tracking-tight">Cargar resultados</h1>
       <AdminResultsForm
         matches={matches}
