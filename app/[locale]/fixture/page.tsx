@@ -1,9 +1,8 @@
-import { setRequestLocale } from "next-intl/server";
+import { redirect } from "next/navigation";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export default async function Page({ params }: Props) {
+export default async function FixturePage({ params }: Props) {
   const { locale } = await params;
-  setRequestLocale(locale);
-  return <main className="p-8">Play Futbol CUP</main>;
+  redirect(`/${locale}`);
 }

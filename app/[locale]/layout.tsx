@@ -22,7 +22,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f5f6ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#091711" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
     appleWebApp: {
       capable: true,
       statusBarStyle: "default",
-      title: "Mundial Hoy",
+      title: "Play Futbol CUP",
     },
   };
 }
