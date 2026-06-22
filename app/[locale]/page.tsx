@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuthButton } from "@/components/auth-button";
 import { FixtureLink } from "@/components/fixture-link";
-import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TodayMatches } from "@/components/today-matches";
 import { FavoriteTeamBanner } from "@/components/favorite-team-banner";
@@ -18,8 +17,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <div className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
-      <header className="flex items-center justify-between gap-3">
-        <LanguageSwitcher />
+      <header className="flex items-center justify-end gap-3">
         <div className="flex items-center gap-2">
           <FixtureLink />
           <AuthButton />
