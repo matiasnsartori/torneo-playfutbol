@@ -12,33 +12,43 @@ export type TeamCode =
   | "POR" | "COD" | "UZB" | "COL"
   | "ENG" | "CRO" | "GHA" | "PAN";
 
-export type GroupId =
-  | "A" | "B" | "C" | "D" | "E" | "F"
-  | "G" | "H" | "I" | "J" | "K" | "L";
+export type ZonaId = "A" | "B" | "C" | "D" | "E" | "H";
+export type Sede = "EXC" | "BVA";
+export type Dia = "lunes" | "martes" | "miercoles" | "jueves";
 
-export type CityKey =
-  | "mexicoCity" | "guadalajara" | "monterrey"
-  | "toronto" | "vancouver"
-  | "losAngeles" | "sanFrancisco" | "newYork" | "boston"
-  | "houston" | "dallas" | "philadelphia" | "atlanta"
-  | "seattle" | "miami" | "kansasCity";
-
-export interface Match {
-  id: number;
-  group: GroupId;
-  home: TeamCode;
-  away: TeamCode;
-  /** Kickoff in UTC, ISO 8601. The client converts to the visitor's timezone. */
-  kickoffUtc: string;
-  city: CityKey;
-  country: "US" | "MX" | "CA";
+export interface Zona {
+  id: ZonaId;
+  dia: Dia;
+  sede: Sede;
+  equipos: TeamCode[];
 }
 
-export type KnockoutStage = "r32" | "r16" | "qf" | "sf" | "thirdPlace" | "final";
+export interface ZonaMatch {
+  id: number;
+  zona: ZonaId;
+  jornada: number;
+  home: TeamCode;
+  away: TeamCode;
+}
 
-export interface StageWindow {
-  stage: KnockoutStage;
-  /** Inclusive local-date range, ISO yyyy-mm-dd. */
-  from: string;
-  to: string;
+export type KnockoutStageId = "QF" | "SF" | "F" | "TP";
+
+/** Referencia a un participante de un cruce: ganador de zona, o ganador/perdedor de otro cruce. */
+export type SlotRef =
+  | { kind: "zona"; zona: ZonaId }
+  | { kind: "winner"; ref: string }
+  | { kind: "loser"; ref: string };
+
+export interface KnockoutMatch {
+  id: string;
+  stage: KnockoutStageId;
+  matchId: number;
+  home: SlotRef;
+  away: SlotRef;
+  label: string;
+}
+
+export interface MatchScore {
+  home_score: number;
+  away_score: number;
 }
