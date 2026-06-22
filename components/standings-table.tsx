@@ -1,4 +1,4 @@
-import { TEAM_FLAGS } from "@/data/teams";
+import { Flag } from "@/components/flag";
 import type { Zona } from "@/data/types";
 import type { StandingRow } from "@/lib/standings";
 
@@ -25,7 +25,7 @@ export function StandingsTables({ zonas }: { zonas: Item[] }) {
                 <tr key={row.team} className={`border-t border-border text-right ${i === 0 ? "font-semibold" : ""}`}>
                   <td className="py-2 text-left">{i + 1}</td>
                   <td className="py-2 text-left">
-                    <span className="flex items-center gap-2">{TEAM_FLAGS[row.team]} {row.team}</span>
+                    <span className="flex items-center gap-2"><Flag code={row.team} /> {row.team}</span>
                   </td>
                   <td>{row.pts}</td><td>{row.pj}</td><td>{row.pg}</td>
                   <td>{row.pe}</td><td>{row.pp}</td><td>{row.dg}</td>

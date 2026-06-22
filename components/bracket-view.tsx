@@ -1,9 +1,9 @@
-import { TEAM_FLAGS } from "@/data/teams";
+import { Flag } from "@/components/flag";
 import type { ResolvedMatch, ResolvedSide } from "@/lib/knockout";
 
 function Side({ side }: { side: ResolvedSide }) {
   if (side.pending || side.team === null) return <span className="text-muted-foreground">Por definir</span>;
-  return <span>{TEAM_FLAGS[side.team]} {side.team}</span>;
+  return <span><Flag code={side.team} /> {side.team}</span>;
 }
 
 export function BracketView({ bracket }: { bracket: ResolvedMatch[] }) {
